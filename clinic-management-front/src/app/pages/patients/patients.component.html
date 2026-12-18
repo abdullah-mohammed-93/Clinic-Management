@@ -1,0 +1,80 @@
+<section class="page-heading">
+  <div>
+    <h1>Patients</h1>
+    <p>Manage patients registered in your clinic.</p>
+  </div>
+</section>
+
+<div class="management-grid">
+
+  <form class="data-form" (ngSubmit)="save()">
+    <h2>{{ editingId ? 'Edit patient' : 'Add patient' }}</h2>
+
+    <label>Full name</label>
+    <input name="name" [(ngModel)]="form.name" required>
+
+    <label>Email</label>
+    <input type="email" name="email" [(ngModel)]="form.email">
+
+    <label>Phone</label>
+    <input name="phone" [(ngModel)]="form.phone">
+
+    <label>Age</label>
+    <input
+      type="number"
+      name="age"
+      [(ngModel)]="form.age"
+      min="0"
+      step="1"
+      (keydown)="$event.key === '-' || $event.key === 'e' || $event.key === '.' ? $event.preventDefault() : null">
+
+    <label>Gender</label>
+    <select name="gender" [(ngModel)]="form.gender">
+      <option value="MALE">Male</option>
+      <option value="FEMALE">Female</option>
+    </select>
+
+    <div class="form-actions">
+      <button type="submit">{{ editingId ? 'Save changes' : 'Add patient' }}</button>
+      <button type="button" class="secondary" *ngIf="editingId" (click)="reset()">Cancel</button>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+
+  <div class="table-card">
+    <h2>Patients list</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>{{ item.name }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.phone }}</td>
+          <td>{{ item.age }}</td>
+          <td>{{ item.gender }}</td>
+          <td>
+            <button class="small" (click)="edit(item)">Edit</button>
+            <button class="small danger" (click)="remove(item.id)">Delete</button>
+          </td>
+        </tr>
+
+        <tr *ngIf="!items.length">
+          <td colspan="6" class="empty">No patients yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

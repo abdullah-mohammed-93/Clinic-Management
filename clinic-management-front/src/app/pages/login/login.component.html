@@ -1,0 +1,38 @@
+<div class="auth-page">
+  <form class="auth-card" (ngSubmit)="submit()">
+
+    <div class="auth-brand">
+      + <span>ClinicCare</span>
+    </div>
+
+    <h1>Welcome back</h1>
+    <p>Sign in to manage your clinic.</p>
+
+    <label>Email</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      placeholder="admin@example.com"
+      required>
+
+    <label>Password</label>
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      placeholder="Enter your password"
+      required>
+
+    <div class="auth-error" *ngIf="error">{{ error }}</div>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Signing in...' : 'Sign in' }}
+    </button>
+
+    <div class="auth-switch">
+      Don't have an account? <a routerLink="/register">Create account</a>
+    </div>
+
+  </form>
+</div>

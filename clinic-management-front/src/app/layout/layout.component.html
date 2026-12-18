@@ -1,0 +1,65 @@
+
+<div class="app-container">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">+</div>
+      <span>Clinic<span class="brand-light">Care</span></span>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <nav class="navigation">
+
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact:true}" class="nav-item">
+        <span class="nav-icon">⌂</span>
+        Dashboard
+      </a>
+
+      <a routerLink="/patients" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">♙</span>
+        Patients
+      </a>
+
+      <a routerLink="/doctors" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">⚕</span>
+        Doctors
+      </a>
+
+      <a routerLink="/departments" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">▤</span>
+        Departments
+      </a>
+
+      <a routerLink="/appointments" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">▦</span>
+        Appointments
+      </a>
+
+      <a routerLink="/medical-records" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">▧</span>
+        Medical Records
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">AD</div>
+        <div>
+          <strong>{{ auth.getUser()?.name }}</strong>
+          <small>{{ auth.getUser()?.email }}</small>
+        </div>
+      </div>
+      <button class="logout-button" (click)="logout()">Sign out</button>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

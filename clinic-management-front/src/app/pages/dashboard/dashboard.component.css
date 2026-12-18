@@ -1,0 +1,73 @@
+.page-heading {
+  margin-bottom: 26px
+}
+
+.page-heading h1 {
+  margin: 0 0 8px;
+  color: #26364d;
+  font-size: 27px
+}
+
+.page-heading p {
+  margin: 0;
+  color: #8390a3
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px
+}
+
+.stat-card,
+.welcome-panel {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  padding: 22px
+}
+
+.stat-card span {
+  display: block;
+  color: #7c899b;
+  font-size: 13px
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 30px;
+  color: #2d6fc9;
+  margin: 12px 0 5px
+}
+
+.stat-card small {
+  color: #9aa5b4
+}
+
+.welcome-panel {
+  margin-top: 22px
+}
+
+.welcome-panel h2 {
+  margin: 0 0 10px;
+  color: #2d3d55;
+  font-size: 19px
+}
+
+.welcome-panel p {
+  margin: 0;
+  color: #7d8999;
+  line-height: 1.7
+}
+
+@media(max-width:900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media(max-width:520px) {
+  .stats-grid {
+    grid-template-columns: 1fr
+  }
+}

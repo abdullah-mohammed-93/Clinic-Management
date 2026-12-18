@@ -1,0 +1,21 @@
+@import '../patients/patients.component.css';
+
+.preset-card {
+  margin-bottom: 20px;
+}
+
+.preset-card p {
+  color: #718096;
+  margin: 0 0 14px;
+}
+
+.preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-list button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}

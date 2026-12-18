@@ -1,0 +1,40 @@
+<section class="page-heading">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Welcome back, {{ userName }}. Here's your clinic overview.</p>
+  </div>
+</section>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <span>Patients</span>
+    <strong>{{ loading ? '...' : counts.patients }}</strong>
+    <small>Total registered patients</small>
+  </div>
+
+  <div class="stat-card">
+    <span>Doctors</span>
+    <strong>{{ loading ? '...' : counts.doctors }}</strong>
+    <small>Clinic doctors</small>
+  </div>
+
+  <div class="stat-card">
+    <span>Departments</span>
+    <strong>{{ loading ? '...' : counts.departments }}</strong>
+    <small>Available departments</small>
+  </div>
+
+  <div class="stat-card">
+    <span>Appointments</span>
+    <strong>{{ loading ? '...' : counts.appointments }}</strong>
+    <small>All appointments</small>
+  </div>
+</div>
+
+<div class="welcome-panel">
+  <h2>Clinic workspace</h2>
+  <p>
+    Use the menu to manage patients, doctors, departments, appointments, and
+    medical records. All data is loaded from your clinic database.
+  </p>
+</div>

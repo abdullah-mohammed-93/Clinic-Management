@@ -1,0 +1,4 @@
+clinic-management-back/target/
+clinic-management-front/node_modules/
+clinic-management-front/.angular/
+clinic-management-back/.idea/

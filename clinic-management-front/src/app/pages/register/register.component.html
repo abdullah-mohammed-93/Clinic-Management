@@ -1,0 +1,54 @@
+<div class="auth-page">
+  <form class="auth-card" (ngSubmit)="submit()">
+
+    <div class="auth-brand">
+      + <span>ClinicCare</span>
+    </div>
+
+    <h1>Create your clinic account</h1>
+    <p>Set up your clinic workspace.</p>
+
+    <label>Clinic name</label>
+    <input
+      type="text"
+      name="name"
+      [(ngModel)]="name"
+      placeholder="Clinic name"
+      required>
+
+    <label>Email</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      placeholder="admin@example.com"
+      required>
+
+    <label>Password</label>
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      placeholder="At least 6 characters"
+      required>
+
+    <label>Confirm password</label>
+    <input
+      type="password"
+      name="confirmPassword"
+      [(ngModel)]="confirmPassword"
+      placeholder="Repeat password"
+      required>
+
+    <div class="auth-error" *ngIf="error">{{ error }}</div>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Creating account...' : 'Create account' }}
+    </button>
+
+    <div class="auth-switch">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,78 @@
+<section class="page-heading">
+  <div>
+    <h1>Medical Records</h1>
+    <p>Keep diagnoses, notes and prescriptions for appointments.</p>
+  </div>
+</section>
+
+<div class="management-grid">
+
+  <form class="data-form" (ngSubmit)="save()">
+    <h2>{{ editingId ? 'Edit medical record' : 'Add medical record' }}</h2>
+
+    <label>Appointment</label>
+    <select
+      name="appointment"
+      [(ngModel)]="form.appointmentId"
+      [disabled]="!!editingId"
+      required>
+      <option [ngValue]="null">Select appointment</option>
+      <option *ngFor="let a of appointments" [ngValue]="a.id">
+        #{{ a.id }} - {{ a.patient?.name }} / {{ a.appointmentDate }}
+      </option>
+    </select>
+
+    <label>Diagnosis</label>
+    <input name="diagnosis" [(ngModel)]="form.diagnosis" required>
+
+    <label>Notes</label>
+    <textarea name="notes" [(ngModel)]="form.notes" rows="3"></textarea>
+
+    <label>Prescription</label>
+    <textarea name="prescription" [(ngModel)]="form.prescription" rows="3"></textarea>
+
+    <label>Record date</label>
+    <input type="date" name="recordDate" [(ngModel)]="form.recordDate" required>
+
+    <div class="form-actions">
+      <button type="submit">{{ editingId ? 'Save changes' : 'Add record' }}</button>
+      <button type="button" class="secondary" *ngIf="editingId" (click)="reset()">Cancel</button>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+
+  <div class="table-card">
+    <h2>Medical records list</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Appointment</th>
+          <th>Diagnosis</th>
+          <th>Prescription</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>#{{ item.appointment?.id }}</td>
+          <td>{{ item.diagnosis }}</td>
+          <td>{{ item.prescription }}</td>
+          <td>{{ item.recordDate }}</td>
+          <td>
+            <button class="small" (click)="edit(item)">Edit</button>
+            <button class="small danger" (click)="remove(item.id)">Delete</button>
+          </td>
+        </tr>
+
+        <tr *ngIf="!items.length">
+          <td colspan="5" class="empty">No medical records yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

@@ -1,0 +1,83 @@
+<section class="page-heading">
+  <div>
+    <h1>Appointments</h1>
+    <p>Schedule and manage patient appointments.</p>
+  </div>
+</section>
+
+<div class="management-grid">
+
+  <form class="data-form" (ngSubmit)="save()">
+    <h2>{{ editingId ? 'Edit appointment' : 'Add appointment' }}</h2>
+
+    <label>Patient</label>
+    <select name="patient" [(ngModel)]="form.patientId" required>
+      <option [ngValue]="null">Select patient</option>
+      <option *ngFor="let p of patients" [ngValue]="p.id">{{ p.name }}</option>
+    </select>
+
+    <label>Doctor</label>
+    <select name="doctor" [(ngModel)]="form.doctorId" required>
+      <option [ngValue]="null">Select doctor</option>
+      <option *ngFor="let d of doctors" [ngValue]="d.id">{{ d.name }}</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" name="date" [(ngModel)]="form.appointmentDate" required>
+
+    <label>Time</label>
+    <input type="time" name="time" [(ngModel)]="form.appointmentTime" required>
+
+    <label>Status</label>
+    <select name="status" [(ngModel)]="form.status">
+      <option value="PENDING">Pending</option>
+      <option value="CONFIRMED">Confirmed</option>
+      <option value="COMPLETED">Completed</option>
+      <option value="CANCELLED">Cancelled</option>
+    </select>
+
+    <div class="form-actions">
+      <button type="submit">{{ editingId ? 'Save changes' : 'Add appointment' }}</button>
+      <button type="button" class="secondary" *ngIf="editingId" (click)="reset()">Cancel</button>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+
+  <div class="table-card">
+    <h2>Appointments list</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>{{ item.patient?.name }}</td>
+          <td>{{ item.doctor?.name }}</td>
+          <td>{{ item.appointmentDate }}</td>
+          <td>{{ item.appointmentTime }}</td>
+          <td>{{ item.status }}</td>
+          <td>
+            <button class="small" (click)="edit(item)">Edit</button>
+            <button class="small" *ngIf="item.status !== 'CANCELLED'" (click)="cancel(item.id)">Cancel</button>
+            <button class="small danger" (click)="remove(item.id)">Delete</button>
+          </td>
+        </tr>
+
+        <tr *ngIf="!items.length">
+          <td colspan="6" class="empty">No appointments yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
